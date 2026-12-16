@@ -86,7 +86,6 @@ export function Retrospective() {
                 <div className="retrospective-photos">
                   <figure className="retrospective-photo">
                     <img src={event.image} alt={event.alt} />
-                    <figcaption>um momento nosso</figcaption>
                   </figure>
                   {(event.secondaryImage || event.secondaryVideo) && (
                     <figure className={`retrospective-photo retrospective-photo-secondary ${event.secondaryPosition ? `is-${event.secondaryPosition}` : ''}`}>
