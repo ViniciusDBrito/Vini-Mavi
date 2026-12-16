@@ -5,6 +5,10 @@ export interface TimelineEvent {
   description: string
   image: string
   alt: string
+  secondaryImage?: string
+  secondaryVideo?: string
+  secondaryAlt?: string
+  secondaryPosition?: 'top-left' | 'right' | 'bottom-left' | 'lower-right'
 }
 
 export interface SoundtrackTrack {

@@ -42,8 +42,8 @@ export function Timeline() {
       <div className="section-heading">
         <p className="eyebrow">01 / capítulos</p>
         <div className="timeline-heading-row">
-          <h2>O começo de tudo</h2>
-          <p>Pequenos instantes que, juntos, viraram a nossa história.</p>
+          <h2>Os capítulos da nossa história</h2>
+          <p>Momentos simples que, juntos, viraram a nossa história.</p>
         </div>
       </div>
 
@@ -62,6 +62,9 @@ export function Timeline() {
               <PolaroidCard event={event} index={index} />
             </div>
           ))}
+          <div className="timeline-end">
+            <p className="timeline-end-note">E muito mais por vir...</p>
+          </div>
         </div>
       </div>
 

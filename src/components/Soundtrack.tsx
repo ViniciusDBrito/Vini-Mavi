@@ -2,13 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { soundtrackTracks } from '../data/content'
 
 function formatTime(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds < 0) {
-    return '0:00'
-  }
-
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
   const minutes = Math.floor(seconds / 60)
   const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0')
-
   return `${minutes}:${remainingSeconds}`
 }
 
@@ -28,19 +24,15 @@ export function Soundtrack() {
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
-
     audio.volume = volume
     if (shouldAutoplayRef.current) {
       shouldAutoplayRef.current = false
-      void audio.play().catch(() => {
-        setPlaybackError('Não foi possível reproduzir a próxima faixa.')
-      })
+      void audio.play().catch(() => setPlaybackError('Não foi possível reproduzir a próxima faixa.'))
     }
   }, [activeTrackIndex, volume])
 
   const skipTrack = () => {
     if (soundtrackTracks.length < 2) return
-
     shouldAutoplayRef.current = isPlaying
     setIsPlaying(false)
     setCurrentTime(0)
@@ -52,16 +44,12 @@ export function Soundtrack() {
   const togglePlayback = () => {
     const audio = audioRef.current
     if (!audio) return
-
     if (isPlaying) {
       audio.pause()
       return
     }
-
     setPlaybackError('')
-    void audio.play().catch(() => {
-      setPlaybackError('Não foi possível reproduzir esta faixa.')
-    })
+    void audio.play().catch(() => setPlaybackError('Não foi possível reproduzir esta faixa.'))
   }
 
   return (
@@ -70,7 +58,7 @@ export function Soundtrack() {
         <span className={isPlaying ? 'is-playing' : ''} />
       </div>
       <div className="soundtrack-copy">
-        <p className="eyebrow">03 / trilha sonora</p>
+        <p className="eyebrow">02 / trilha sonora</p>
         <h2>Uma canção, mil lembranças</h2>
         <p>
           Tem música que guarda um lugar, uma época e tudo o que a gente sentiu.
@@ -126,9 +114,7 @@ export function Soundtrack() {
                       onChange={(event) => {
                         const nextVolume = Number(event.currentTarget.value)
                         setVolume(nextVolume)
-                        if (audioRef.current) {
-                          audioRef.current.volume = nextVolume
-                        }
+                        if (audioRef.current) audioRef.current.volume = nextVolume
                       }}
                     />
                   </div>
@@ -158,9 +144,7 @@ export function Soundtrack() {
               onEnded={() => setIsPlaying(false)}
               onError={() => setPlaybackError('Não foi possível carregar esta faixa.')}
             />
-            {playbackError && (
-              <p className="soundtrack-error" role="status">{playbackError}</p>
-            )}
+            {playbackError && <p className="soundtrack-error" role="status">{playbackError}</p>}
           </div>
         ) : (
           <p className="soundtrack-empty">
