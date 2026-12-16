@@ -1,34 +1,59 @@
 # Vini & Mavi — Nossa história
 
-Landing page romântica feita com Vite, React, TypeScript, Tailwind CSS e Framer Motion.
+Uma experiência digital criada para celebrar uma história a dois. O projeto reúne lembranças, músicas e mensagens em uma página interativa, com uma identidade visual romântica e adaptável a diferentes tamanhos de tela.
 
-## Requisitos
+## Sobre o projeto
 
-- Node.js 20.19+ ou 22.12+
-- npm
+O site foi desenvolvido como um presente e um arquivo afetivo. A experiência apresenta:
 
-## Instalar e rodar
+- Uma abertura com a mensagem do casal;
+- Uma linha do tempo com momentos especiais;
+- Uma trilha sonora com controles de reprodução e volume;
+- Uma retrospectiva de fotos e vídeos;
+- Uma seção interativa com motivos para celebrar a relação;
+- Uma mensagem final e um contador de tempo juntos.
+
+## Tecnologias
+
+- React
+- TypeScript
+- Vite
+- Framer Motion
+- CSS
+
+## Executar localmente
+
+**Requisitos:** Node.js 20.19+ ou 22.12+ e npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-O Vite informa no terminal o endereço local da aplicação.
+O Vite exibirá no terminal o endereço local para abrir no navegador.
 
 ## Build de produção
 
+Para gerar a versão otimizada:
+
 ```bash
 npm run build
+```
+
+Os arquivos prontos para publicação são gerados em `dist/`. Para testar a versão de produção localmente:
+
+```bash
 npm run preview
 ```
 
-## Como trocar fotos e textos
+## Personalização
 
-Edite [`src/data/content.ts`](./src/data/content.ts). Nesse arquivo ficam os nomes, a data de início do relacionamento, a imagem do Hero, os eventos da linha do tempo e todas as páginas do livro. Troque as URLs de exemplo pelas URLs das suas imagens e ajuste os textos diretamente nos objetos e arrays.
+Os textos, datas, eventos, imagens e faixas da trilha sonora são configurados em [`src/data/content.ts`](./src/data/content.ts). As imagens, vídeos e músicas locais ficam em `public/`; suas subpastas e caminhos devem corresponder às referências desse arquivo.
 
-Para mudar a ordem, adicionar ou remover páginas, edite o array `bookPages`. Cada página usa um tipo discriminado (`cover`, `photos`, `text`, `song`, `list` ou `back`). A música aceita uma URL opcional em `embedUrl`. O contador usa `relationshipStartDate`, no formato ISO.
+## Publicação e privacidade
 
-Para montar a playlist da seção de trilha sonora, adicione objetos ao array `soundtrackTracks` em `src/data/content.ts`, com `id`, `title`, `audioUrl` e, opcionalmente, `artist` e `duration` (em segundos, para exibir o tempo total enquanto o áudio carrega). Use uma URL direta para um arquivo de áudio compatível com o navegador (como MP3, OGG ou WAV). O player mostra apenas a faixa atual; o botão de pular avança para a próxima. As duas faixas de exemplo são de Kevin MacLeod, disponibilizadas pelo [Incompetech](https://incompetech.com/music/royalty-free/licenses/) sob a licença [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/); mantenha os créditos ao reutilizá-las.
+O projeto é uma aplicação estática: não possui servidor, login ou área privada. Todo arquivo incluído em `public/` pode ser acessado publicamente após a publicação. Antes de disponibilizar o site, confirme a autorização das pessoas retratadas e os direitos de uso das imagens, vídeos e músicas.
 
-As imagens de exemplo usam URLs do Unsplash e são carregadas sob demanda nas seções de conteúdo.
+---
+
+Feito com carinho para guardar e compartilhar boas lembranças.
