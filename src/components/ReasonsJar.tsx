@@ -20,7 +20,6 @@ const reasons = [
   'Porque seu sorriso melhora até os meus dias mais difíceis.',
   'Porque você tem um coração enorme, ingual eu.',
   'Porque cada abraço seu me traz paz.',
-  'Porque juntos transformamos pequenos momentos em grandes lembranças.',
   'Porque você me ensina a olhar a vida com mais leveza.',
   'Porque escolher você todos os dias é a minha parte favorita da vida.',
 ]
