@@ -147,7 +147,7 @@ export const retrospectiveEvents: TimelineEvent[] = [
   {
     id: 'niverVini-2025',
     date: 'Presente de aniversário do Vini - 2025',
-    title: 'Fim de semana de viagem + Henrique & Juliano',
+    title: 'Viagem braba + Henrique & Juliano',
     description: 'Melhor presente de aniversário e com a melhor companhia.',
     image: '/images/retrospectiva/niverVini-25-2.jpeg',
     alt: 'Vinícius e Mavi no aniversário de Vinícius 2025',
